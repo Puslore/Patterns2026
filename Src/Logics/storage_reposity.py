@@ -28,9 +28,12 @@ class storage_repository:
         # Регистрируем вложения
         fields = common.get_fields( source, False )
         for field in fields:
-            value = getattr( source, field )
-            if isinstance( value, (abstact_model, entity_model) ):
-                self.registry( value )
+            try:
+                value = getattr( source, field )
+                if isinstance( value, (abstact_model, entity_model) ):
+                    self.registry( value )
+            except  Exception as ex:
+                raise  operation_exception(f"Ошибка при регистрации доменного объекта в storage_repository!\n{ex}")       
 
     """
     Зарегистрировать сразу же несколько объектов

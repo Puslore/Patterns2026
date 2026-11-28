@@ -6,6 +6,7 @@ from Src.Core.validator import validator
 Модель склада
 """
 class storage_model(entity_model):
+    # Адрес
     __address:str = ""
 
     def __init__(self):

@@ -5,6 +5,7 @@ import connexion
 from Src.Logics.settings_manager import settings_manager
 from Src.Logics.convertor import convertor
 from flask import request
+from Src.Logics.crud_service import crud_service
 
 # Необходимо установить pip install flask connexion
 # source venv/bin/activate
@@ -26,13 +27,17 @@ storage_manager.build()
 # Конвертор
 worker = convertor()
 
+# CRUD операции
+service = crud_service(storage_manager)
+
+
 """
 Получить отчет в формате по умолчанию
 """
 @api.route("/api/get_default_report", methods=["GET"])
 def get_default_report():
     try:
-        key = request.args.get('entity') 
+        key = request.args.get('type') 
         unique_code = request.args.get('unique_code')
 
         items = storage_manager.data[ key ]
@@ -47,13 +52,24 @@ def get_default_report():
         return  f"Ошибка: {ex}!", 500
 
 """
-Получить список доменных сущностей
+Получить список типов сущностей
 """
-@api.route("/api/get_entities", methods=["GET"])
-def get_entities():
+@api.route("/api/get_type_entities", methods=["GET"])
+def get_type_entities():
     source = storage_manager.domains()
     result = worker.serialize( source )
     return result, 200, {'Content-Type': 'text/json'}
+
+"""
+Получить список сущностей
+"""
+@api.route("/api/get_entities", methods=["GET"])
+def get_entities():
+    key = request.args.get('type')
+    source = service.list( key )
+    result = worker.serialize( source )
+    return result, 200, {'Content-Type': 'text/json'}
+
     
 
 if __name__ == "__main__":

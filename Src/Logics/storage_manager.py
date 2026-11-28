@@ -23,55 +23,62 @@ class storage_manager(abstract_manager):
     # Репозиторий
     __repository:storage_repository = None
 
-    """
-    Единица измерений
-    """
+ 
     @staticmethod
     def range_key():
-        return "3 range_model"
+        """
+        Единица измерений
+        """
+        return "3_range_model"
     
 
-    """
-    Категория
-    """
+
     @staticmethod
     def group_key():
-        return "1 group_model"
+        """
+        Категория
+        """
+        return "1_group_model"
     
-    """
-    Склад
-    """
+  
     @staticmethod
     def storage_key():
-        return "2 storage_model"
+        """
+        Склад
+        """
+        return "2_storage_model"
 
-    """
-    Номенклатура
-    """
+ 
     @staticmethod
     def nomenclature_key():
-        return "4 nomenclature_model"
+        """
+        Номенклатура
+        """
+        return "4_nomenclature_model"
 
-    """
-    Рецепты
-    """
+ 
     @staticmethod
     def receipt_key():
-        return "6 receipt_model"
+        """
+        Рецепты
+        """
+        return "6_receipt_model"
 
-    """
-    Ингредиенты
-    """
+
     @staticmethod
     def ingredient_key():
-        return "5 ingredient_model"
+        """
+        Ингредиенты
+        """
+        return "5_ingredient_model"
 
-    """
-    Транзакции
-    """
+
     @staticmethod
     def transaction_key():
-        return "6 transaction_model"
+        """
+        Транзакции
+        """
+        return "6_transaction_model"
 
 
     """
@@ -229,17 +236,36 @@ class storage_manager(abstract_manager):
         self.__repository.registry_range( items )
 
         # Транзакции
-        transaction = transaction_model()
-        transaction.__range = range_killogramm
-        transaction.__value = 10
-        transaction.__nomenclature = nomenclature_egg
-        transaction.__period = datetime.datetime(2026, 11, 11)
-        transaction.__storage = storage
-        items = [transaction]
-        self.data[storage_manager.transaction_key()] = items
-        self.__repository.registry_range( items )
+        # Поступления (turn > 0)
+        incoming = [
+            (nomenclature_flour,  range_killogramm, 500.0,  datetime.datetime(2026, 1, 15)),   # мука
+            (nomenclature_sugar,  range_killogramm, 300.0,  datetime.datetime(2026, 2, 10)),   # сахар
+            (nomenclature_oil,    range_killogramm, 120.0,  datetime.datetime(2026, 3, 5)),    # масло
+            (nomenclature_egg,    range_item,       200.0,  datetime.datetime(2026, 4, 20)),   # яйца, шт
+            (nomenclature_vanilin, range_killogramm.base, 25.0, datetime.datetime(2026, 5, 12)),  # ванилин
+        ]
 
+        # Списания (turn < 0)
+        outgoing = [
+            (nomenclature_flour,  range_killogramm, -80.0,  datetime.datetime(2026, 6, 18)),
+            (nomenclature_sugar,  range_killogramm, -60.0,  datetime.datetime(2026, 7, 22)),
+            (nomenclature_oil,    range_killogramm, -30.0,  datetime.datetime(2026, 8, 30)),
+            (nomenclature_egg,    range_item,       -45.0,  datetime.datetime(2026, 9, 14)),
+            (nomenclature_vanilin, range_killogramm.base, -10.0, datetime.datetime(2026, 10, 7)),
+        ]
 
+        transactions = []
+        for nomenclature, range_unit, turn, period in incoming + outgoing:
+            transaction = transaction_model()
+            transaction.range = range_unit
+            transaction.turn = turn
+            transaction.nomenclature = nomenclature
+            transaction.period = period
+            transaction.storage = storage
+            transactions.append(transaction)
+
+        self.data[storage_manager.transaction_key()] = transactions
+        self.__repository.registry_range(transactions)
 
         return True
 

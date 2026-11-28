@@ -5,7 +5,9 @@ from Src.Core.validator import validator, argument_exception
 Модель единицы измерения
 """
 class range_model(entity_model):
+    # Коэффициент пересчета
     __value:int = 1
+    # Базовая единица
     __base:'range_model' = None
 
     def __init__(self):

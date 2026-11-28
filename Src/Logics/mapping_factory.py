@@ -17,6 +17,9 @@ from Src.Models.nomenclature_model import nomenclature_model
 from Src.Core.entity_model import entity_model
 from Src.Dtos.storage_dto import storage_dto
 from Src.Models.storage_model import storage_model
+from Src.Models.transaction_model import transaction_model
+from Src.Dtos.transaction_dto import transaction_dto
+import datetime
 
 
 """
@@ -40,12 +43,15 @@ class mapping_factory(abstract_mapping_factory):
                     ingredient_dto : ingredient_model,
                     nomenclature_dto: nomenclature_model,
                     storage_dto:storage_model,
+                    transaction_dto:transaction_model,
+
                     # Обычные типы
                     int:int,
                     float:float,
                     bool: bool,
                     str: str,
-                    list: list
+                    list: list,
+                    datetime.datetime: datetime.datetime
                 }
 
     # Singletone

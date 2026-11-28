@@ -15,12 +15,12 @@ paths:
       description: Генерирует отчет для конкретного объекта по его уникальному коду.
       operationId: main.get_default_report
       parameters:
-        - name: entity
+        - name: type
           in: query
           required: true
           schema:
             type: string
-          description: Ключ сущности (например, nomenclature_model, group_model).
+          description: Ключ сущности.
         - name: unique_code
           in: query
           required: true
@@ -31,17 +31,9 @@ paths:
         '200':
           description: Успешно сгенерированный отчет.
           content:
-            text/plain: 
+            text/plain:
               schema:
                 type: string
-        '400':
-          description: Ошибка в параметрах запроса.
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                detail: "Ошибка: Отсутствует параметр entity"
         '500':
           description: Внутренняя ошибка сервера.
           content:
@@ -50,21 +42,20 @@ paths:
                 type: string
               example: "Ошибка: Невозможно получить требуемый отчет!"
 
-  /api/get_entities:
+  /api/get_type_entities:
     get:
-      summary: Получить список доменных сущностей
-      description: Возвращает список всех доступных ключей (типов моделей), которые есть в хранилище.
-      operationId: main.get_entities
+      summary: Получить список типов сущностей
+      description: Возвращает список типов сущностей
+      operationId: main.get_type_entities
       responses:
         '200':
-          description: Список ключей сущностей в формате JSON.
+          description: Возвращает список типов сущностей в формате JSON.
           content:
-            text/json: 
+            text/json:
               schema:
                 type: array
                 items:
                   type: string
-              example: ["range_model", "group_model", "storage_model", "nomenclature_model", "receipt_model"]
         '500':
           description: Внутренняя ошибка сервера.
           content:
@@ -73,3 +64,33 @@ paths:
                 type: object
               example:
                 detail: "Ошибка: Невозможно получить список доменных сущностей!"
+
+  /api/get_entities:
+    get:
+      summary: Получить список сущностей
+      description: Возвращает список сущностей по ключу типа.
+      operationId: main.get_entities
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Ключ типа сущности.
+      responses:
+        '200':
+          description: Список сущностей в формате JSON.
+          content:
+            text/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '500':
+          description: Внутренняя ошибка сервера.
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                detail: "Ошибка: Невозможно получить список сущностей!"

@@ -21,16 +21,6 @@ class validator:
     def validate( value, type_, len_= None):
         """
             Валидация аргумента по типу и длине
-        Args:
-            value (any): Аргумент
-            type_ (object): Ожидаемый тип
-            len_ (int): Максимальная длина
-        Raises:
-            arguent_exception: Некорректный тип
-            arguent_exception: Неулевая длина
-            arguent_exception: Некорректная длина аргумента
-        Returns:
-            True или Exception
         """
 
         if value is None:
