@@ -352,10 +352,10 @@ def test_success_crud_receipt_model_full_lifecycle(client):
     assert client.get(f"/api/entity/receipt_model/{rec_code}").status_code == 404
 
 
-def test_fail_delete_nomenclature_used_in_receipt(client):
+def test_success_delete_nomenclature_removes_it_from_receipt(client):
     """
-    Запрет удаления номенклатуры, используемой в рецепте.
-    Ожидается код 409 Conflict.
+    Удаление номенклатуры очищает ее из состава рецепта.
+    Ожидается код 200, сохранение рецепта и пустой состав после очистки.
     """
     groups_res = client.get("/api/entity/group_model")
     ranges_res = client.get("/api/entity/range_model")
@@ -377,17 +377,16 @@ def test_fail_delete_nomenclature_used_in_receipt(client):
     assert rec_res.status_code == 201
     rec_code = rec_res.json()["unique_code"]
 
-    # Попытка удалить используемую номенклатуру должна быть отклонена
+    # Удаление номенклатуры проходит успешно, рецепт остается
     del_nom_res = client.delete(f"/api/entity/nomenclature_model/{nom_code}")
-    assert del_nom_res.status_code == 409
-    assert "Запрещено удалять сущность" in del_nom_res.json().get("detail", "")
+    assert del_nom_res.status_code == 200
+    assert del_nom_res.json() == {"result": True}
 
-    # После удаления рецепта номенклатуру можно удалить
-    del_rec_res = client.delete(f"/api/entity/receipt_model/{rec_code}")
-    assert del_rec_res.status_code == 200
-
-    del_nom_after = client.delete(f"/api/entity/nomenclature_model/{nom_code}")
-    assert del_nom_after.status_code == 200
+    # Состав рецепта очищен, сама номенклатура удалена
+    receipt_res = client.get(f"/api/entity/receipt_model/{rec_code}")
+    assert receipt_res.status_code == 200
+    assert receipt_res.json()["items"] == []
+    assert client.get(f"/api/entity/nomenclature_model/{nom_code}").status_code == 404
 
 
 def test_recipe_and_ingredient_dependencies_locked(client):
