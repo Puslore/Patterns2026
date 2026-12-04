@@ -73,6 +73,12 @@ class logger_service(abstract_observabile):
         elif event_types in (event_type.create_entity(), event_type.update_entity(), event_type.delete_entity()):
             subsystem = "storage_service"
             message = f"Выполнена CRUD операция: {event_types}"
+        elif event_types == event_type.delete_nomenclature():
+            subsystem = "storage_service"
+            message = "Удаление номенклатуры с очисткой состава рецептов"
+        elif event_types == event_type.recipe_cleanup():
+            subsystem = "recipe_cleanup"
+            message = "Очистка состава рецептов"
         elif event_types in (event_type.web_request(), event_type.web_response()):
             subsystem = "web_api"
             message = f"Событие Web API: {event_types}"

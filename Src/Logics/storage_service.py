@@ -13,6 +13,7 @@ from Src.Logics.convertor import convertor
 from Src.Logics.prototype import prototype
 from Src.Logics.osv_service import osv_service
 from Src.Logics.logger_service import logger_service
+from Src.Logics.recipe_cleanup_service import recipe_cleanup_service
 from Src.Dtos.filter_dto import filter_dto
 from Src.Logics.observer import observer
 from Src.Core.event_type import event_type
@@ -30,6 +31,8 @@ class storage_service:
     __convertor: convertor = None
     # Сервис логирования
     __logger: logger_service = None
+    # Наблюдатель очистки состава рецептов
+    __recipe_cleanup: recipe_cleanup_service = None
 
     # Прямые зависимости: owner_code -> Counter(target_code: count)
     __outgoing: Dict[str, Counter] = None
@@ -52,6 +55,12 @@ class storage_service:
         self.__mapping_factory = mapping_factory()
         self.__convertor = convertor()
         self.__logger = logger_service()
+        if self.__storage is not None:
+            if self.__recipe_cleanup is None:
+                self.__recipe_cleanup = recipe_cleanup_service(self.__storage)
+            else:
+                self.__recipe_cleanup.storage = self.__storage
+
         self.__outgoing = {}
         self.__incoming = {}
         if self.__storage is not None:
@@ -66,6 +75,11 @@ class storage_service:
     def storage(self, value: storage_manager) -> None:
         """Установить экземпляр менеджера хранилища и перестроить индекс."""
         self.__storage = value
+        if value is not None:
+            if self.__recipe_cleanup is None:
+                self.__recipe_cleanup = recipe_cleanup_service(value)
+            else:
+                self.__recipe_cleanup.storage = value
         self.build_index()
 
     @property
@@ -172,6 +186,13 @@ class storage_service:
                         if getattr(sub, "unique_code", None) == code:
                             return sub
         return None
+
+    def _incoming_owners(self, unique_code: str) -> list:
+        """Вернуть объекты, которые ссылаются на сущность по обратному индексу."""
+        return [
+            self._find_object_by_code(owner_code)
+            for owner_code in self.get_incoming_references(unique_code)
+        ]
 
     def is_code_unique(self, unique_code: str, ignore_code: str = "") -> bool:
         """Проверить, что уникальный код не занят в хранилище."""
@@ -437,6 +458,17 @@ class storage_service:
                 "message": f"Ошибка удаления: сущность '{entity_type}' с кодом '{unique_code}' не найдена"
             })
             raise not_found_exception(f"Сущность с кодом '{unique_code}' не найдена")
+
+        if (entity_type == storage_manager.nomenclature_key() and
+                self.__recipe_cleanup is not None and
+                self.__recipe_cleanup.can_cleanup(self._incoming_owners(unique_code))):
+            observer.create(event_type.delete_nomenclature(), {
+                "nomenclature": existing,
+                "subsystem": "storage_service",
+                "level": log_level_enum.INFO,
+                "message": f"Удаление номенклатуры '{existing.name}' ({unique_code}): очистка состава рецептов"
+            })
+            self.build_index()
 
         linked, reason = self.is_linked(unique_code)
         if linked:
