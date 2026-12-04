@@ -39,6 +39,20 @@ class event_type:
         return "delete_entity"
 
     """
+    Удаление номенклатуры с очисткой состава рецептов
+    """
+    @staticmethod
+    def delete_nomenclature() -> str:
+        return "delete_nomenclature"
+
+    """
+    Очистка состава рецептов
+    """
+    @staticmethod
+    def recipe_cleanup() -> str:
+        return "recipe_cleanup"
+
+    """
     Складская операция (поступление / списание / транзакция)
     """
     @staticmethod

@@ -76,6 +76,26 @@ class receipt_model(entity_model):
             self.__refresh()
 
     """
+    Удалить из состава все строки, ссылающиеся на указанную номенклатуру.
+    Возвращает количество удаленных строк.
+    """
+    def remove_nomenclature(self, nomenclature) -> int:
+        from Src.Models.nomenclature_model import nomenclature_model
+
+        validator.validate(nomenclature, nomenclature_model)
+        target_items = [
+            item for item in self.__items
+            if item == nomenclature or getattr(item, "nomenclature", None) == nomenclature
+        ]
+
+        for item in target_items:
+            self.__items.remove(item)
+        if target_items:
+            self.__refresh()
+
+        return len(target_items)
+
+    """
     Пересчитать вес брутто и нетто
     """
     def __refresh(self) -> None:
