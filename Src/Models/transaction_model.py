@@ -14,10 +14,15 @@ class transaction_model(abstact_model):
     Положительное значение означает поступление, отрицательное — списание.
     """
 
+    # Единица измерения
     __range: range_model = None
+    # Склад
     __storage: storage_model = None
+    # Номенклатура
     __nomenclature: nomenclature_model = None
-    __value: float = 0.0
+    # Оборот (+ поступление, - списание)
+    __turn: float = 0.0
+    # Период
     __period: datetime.datetime = None
 
     def __init__(self):
@@ -28,7 +33,7 @@ class transaction_model(abstact_model):
         self.__range = None
         self.__storage = None
         self.__nomenclature = None
-        self.__value = 0.0
+        self.__turn = 0.0
         self.__period = datetime.datetime.now()
 
     @property
@@ -77,22 +82,36 @@ class transaction_model(abstact_model):
         self.__nomenclature = value
 
     @property
-    def value(self) -> float:
+    def turn(self) -> float:
         """
-        Количество (+ поступление, - списание).
+        Оборот (+ поступление, - списание).
         """
-        return self.__value
+        return self.__turn
 
-    @value.setter
-    def value(self, source: float) -> None:
+    @turn.setter
+    def turn(self, source: float) -> None:
         """
-        Установить ненулевое количество.
+        Установить ненулевой оборот.
         """
         validator.validate(source, (int, float))
         result = float(source)
         if result == 0:
             raise argument_exception("Значение = 0 !")
-        self.__value = result
+        self.__turn = result
+
+    @property
+    def value(self) -> float:
+        """
+        Совместимое имя оборота (равнозначно turn).
+        """
+        return self.__turn
+
+    @value.setter
+    def value(self, source: float) -> None:
+        """
+        Установить оборот через совместимое имя value.
+        """
+        self.turn = source
 
     @property
     def period(self) -> datetime.datetime:
@@ -106,6 +125,22 @@ class transaction_model(abstact_model):
         """
         Установить дату и время совершения транзакции.
         """
+        if isinstance(value, str):
+            text = value.strip()
+            try:
+                value = datetime.datetime.fromisoformat(text)
+            except ValueError:
+                parsed = None
+                for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+                    try:
+                        parsed = datetime.datetime.strptime(text, fmt)
+                        break
+                    except ValueError:
+                        continue
+                if parsed is None:
+                    raise argument_exception(f"Некорректный формат даты периода: {value}")
+                value = parsed
+
         validator.validate(value, (datetime.datetime, datetime.date))
         if isinstance(value, datetime.date) and not isinstance(value, datetime.datetime):
             self.__period = datetime.datetime.combine(value, datetime.time.min)

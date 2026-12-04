@@ -79,12 +79,12 @@ def _serialize_item(item):
 def get_default_report(entity: str = None, unique_code: str = None):
     """Получить отчет в формате по умолчанию."""
     try:
-        key = entity or request.args.get("entity")
+        key = entity or request.args.get("entity") or request.args.get("type")
         code = unique_code or request.args.get("unique_code")
 
         if not key or not code:
             return (
-                jsonify({"detail": "Отсутствуют обязательные параметры entity или unique_code"}),
+                jsonify({"detail": "Отсутствуют обязательные параметры entity (type) или unique_code"}),
                 400,
             )
 
@@ -104,7 +104,27 @@ def get_default_report(entity: str = None, unique_code: str = None):
 
 
 def get_entities():
-    """Получить список доменных сущностей (ключей и их описаний)."""
+    """Получить список типов сущностей или сущностей указанного типа."""
+    try:
+        entity_type = request.args.get("type") or request.args.get("entity")
+        if entity_type:
+            items = app_storage_service.get_all(entity_type)
+            result = [_serialize_item(item) for item in items]
+            return jsonify(result), 200, {"Content-Type": "application/json"}
+
+        source = app_storage_manager.domains()
+        result = worker.serialize(source)
+        return jsonify(result), 200, {"Content-Type": "application/json"}
+    except not_found_exception as ex:
+        return jsonify({"detail": str(ex)}), 404
+    except (operation_exception, argument_exception) as ex:
+        return jsonify({"detail": str(ex)}), 400
+    except Exception as ex:
+        return jsonify({"detail": f"Ошибка: {ex}"}), 500
+
+
+def get_type_entities():
+    """Получить список типов доменных сущностей (ключей и их описаний)."""
     try:
         source = app_storage_manager.domains()
         result = worker.serialize(source)

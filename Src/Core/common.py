@@ -3,6 +3,7 @@ from typing import Any, List
 from Src.Core.abstract_model import abstact_model
 from Src.Dtos.entity_description_table_dto import entity_description_table_dto
 from Src.Dtos.entity_description_header_dto import entity_description_header_dto
+from Src.Core.validator import operation_exception
 
 
 """
@@ -26,13 +27,16 @@ class common:
             attribute = getattr(source.__class__, item)
             
             if isinstance(attribute, property):
-                value = getattr(source, item)
+                try:
+                    value = getattr(source, item)
 
-                # Флаг. Только простые типы и модели включать
-                if is_common == True and (isinstance(value, dict) or isinstance(value, list) ):
-                    continue
+                    # Флаг. Только простые типы и модели включать
+                    if is_common == True and (isinstance(value, dict) or isinstance(value, list) ):
+                        continue
 
-                result.append(item)
+                    result.append(item)
+                except Exception as ex:
+                    raise operation_exception(f"Ошибка при получении значения свойства {item} из инстанса {source}!\n{ex}")     
 
         return result
 

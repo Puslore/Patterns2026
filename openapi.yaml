@@ -17,10 +17,16 @@ paths:
       parameters:
         - name: entity
           in: query
-          required: true
+          required: false
           schema:
             type: string
-          description: Ключ сущности (например, nomenclature_model, group_model).
+          description: Ключ сущности (например, nomenclature_model, group_model). Устаревшее имя параметра.
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Ключ типа сущности (современное имя параметра, аналог entity).
         - name: unique_code
           in: query
           required: true
@@ -56,13 +62,49 @@ paths:
   /api/get_entities:
     get:
       summary: Получить список доменных сущностей
-      description: Возвращает словарь всех доступных ключей (типов моделей) и их описаний.
+      description: Без параметра type возвращает словарь доступных ключей (типов моделей) и их описаний. С параметром type возвращает список сущностей указанного типа.
       operationId: main.get_entities
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Ключ типа сущности для получения списка объектов.
+      responses:
+        '200':
+          description: Словарь ключей сущностей или список объектов указанного типа в формате JSON.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                  - type: array
+                    items:
+                      type: object
+        '404':
+          description: Тип сущности не найден.
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Внутренняя ошибка сервера.
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/get_type_entities:
+    get:
+      summary: Получить список типов сущностей
+      description: Возвращает словарь всех доступных ключей (типов моделей) и их описаний.
+      operationId: main.get_type_entities
       responses:
         '200':
           description: Словарь ключей сущностей в формате JSON.
           content:
-            application/json: 
+            application/json:
               schema:
                 type: object
         '500':

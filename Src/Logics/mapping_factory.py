@@ -23,6 +23,7 @@ from Src.Dtos.transaction_dto import transaction_dto
 from Src.Models.transaction_model import transaction_model
 from Src.Dtos.log_dto import log_dto
 from Src.Models.log_model import log_model
+import datetime
 
 
 """
@@ -128,7 +129,8 @@ class mapping_factory(abstract_mapping_factory):
                     float:float,
                     bool: bool,
                     str: str,
-                    list: list
+                    list: list,
+                    datetime.datetime: datetime.datetime
                 }
 
     # Singletone

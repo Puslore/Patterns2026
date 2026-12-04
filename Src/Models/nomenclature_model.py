@@ -7,7 +7,9 @@ from Src.Core.validator import validator
 Модель номенклатуры
 """
 class nomenclature_model(entity_model):
+    # Группа
     __group: group_model = None
+    # Единица измерения
     __range: range_model = None
 
     def __init__(self):
