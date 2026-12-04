@@ -10,6 +10,9 @@ from Src.Models.receipt_model import receipt_model
 from Src.Models.transaction_model import transaction_model
 from Src.Logics.storage_reposity import storage_repository
 from Src.Core.common import common
+from Src.Logics.observer import observer
+from Src.Core.event_type import event_type
+from Src.Core.log_level_enum import log_level_enum
 import datetime
 
 """
@@ -330,7 +333,7 @@ class storage_manager(abstract_manager):
         tr1.nomenclature = nomenclature_beet
         tr1.range = range_killogramm
         tr1.storage = storage
-        tr1.value = 50.0
+        tr1.turn = 50.0
         tr1.period = datetime.datetime(2026, 11, 1, 10, 0)
         transactions.append(tr1)
 
@@ -339,7 +342,7 @@ class storage_manager(abstract_manager):
         tr2.nomenclature = nomenclature_potato
         tr2.range = range_killogramm
         tr2.storage = storage
-        tr2.value = 100.0
+        tr2.turn = 100.0
         tr2.period = datetime.datetime(2026, 11, 1, 10, 30)
         transactions.append(tr2)
 
@@ -348,7 +351,7 @@ class storage_manager(abstract_manager):
         tr3.nomenclature = nomenclature_beef
         tr3.range = range_killogramm
         tr3.storage = storage
-        tr3.value = 40.0
+        tr3.turn = 40.0
         tr3.period = datetime.datetime(2026, 11, 1, 11, 0)
         transactions.append(tr3)
 
@@ -357,7 +360,7 @@ class storage_manager(abstract_manager):
         tr4.nomenclature = nomenclature_egg
         tr4.range = range_item
         tr4.storage = storage
-        tr4.value = 100.0
+        tr4.turn = 100.0
         tr4.period = datetime.datetime(2026, 11, 2, 9, 0)
         transactions.append(tr4)
 
@@ -366,7 +369,7 @@ class storage_manager(abstract_manager):
         tr5.nomenclature = nomenclature_flour
         tr5.range = range_killogramm
         tr5.storage = storage
-        tr5.value = 60.0
+        tr5.turn = 60.0
         tr5.period = datetime.datetime(2026, 11, 2, 9, 30)
         transactions.append(tr5)
 
@@ -375,7 +378,7 @@ class storage_manager(abstract_manager):
         tr6.nomenclature = nomenclature_beet
         tr6.range = range_killogramm
         tr6.storage = storage
-        tr6.value = -8.0
+        tr6.turn = -8.0
         tr6.period = datetime.datetime(2026, 11, 10, 14, 0)
         transactions.append(tr6)
 
@@ -384,7 +387,7 @@ class storage_manager(abstract_manager):
         tr7.nomenclature = nomenclature_potato
         tr7.range = range_killogramm
         tr7.storage = storage
-        tr7.value = -6.0
+        tr7.turn = -6.0
         tr7.period = datetime.datetime(2026, 11, 10, 14, 15)
         transactions.append(tr7)
 
@@ -393,12 +396,23 @@ class storage_manager(abstract_manager):
         tr8.nomenclature = nomenclature_beef
         tr8.range = range_killogramm
         tr8.storage = storage
-        tr8.value = -7.0
+        tr8.turn = -7.0
         tr8.period = datetime.datetime(2026, 11, 10, 14, 30)
         transactions.append(tr8)
 
         self.data[ storage_manager.transaction_key() ] = transactions
         self.__repository.registry_range(transactions)
+
+        for tr in transactions:
+            nom_name = tr.nomenclature.name if tr.nomenclature else ""
+            st_name = tr.storage.name if tr.storage else ""
+            rng_name = tr.range.name if tr.range else ""
+            op_type = "Поступление" if tr.turn > 0 else "Списание"
+            observer.create(event_type.warehouse_operation(), {
+                "subsystem": "storage_manager",
+                "level": log_level_enum.INFO,
+                "message": f"Складская операция ({op_type}): {nom_name}, склад '{st_name}', количество: {tr.turn} {rng_name}"
+            })
 
         self.is_loaded = True
 

@@ -8,6 +8,7 @@ from Src.Core.validator import validator
 class storage_model(entity_model):
     """Склад с наименованием и адресом."""
 
+    # Адрес
     __address:str = ""
 
     def __init__(self):

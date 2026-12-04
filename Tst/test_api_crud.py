@@ -51,6 +51,38 @@ def test_success_get_entities_list(client):
     assert "receipt_model" in entities
 
 
+def test_success_get_type_entities_endpoint(client):
+    """
+    Получение списка типов сущностей через отдельный эндпоинт.
+    Проверяется код ответа 200 и наличие ключевых типов моделей.
+    """
+    # Действие
+    response = client.get("/api/get_type_entities")
+
+    # Проверки
+    assert response.status_code == 200
+    entities = response.json()
+    assert isinstance(entities, dict)
+    assert "range_model" in entities
+    assert "nomenclature_model" in entities
+
+
+def test_success_get_entities_by_type_endpoint(client):
+    """
+    Получение списка сущностей указанного типа через параметр type.
+    Проверяется код ответа 200 и непустой список единиц измерения.
+    """
+    # Действие
+    response = client.get("/api/get_entities?type=range_model")
+
+    # Проверки
+    assert response.status_code == 200
+    items = response.json()
+    assert isinstance(items, list)
+    assert len(items) > 0
+    assert all("unique_code" in item for item in items)
+
+
 def test_success_crud_group_model_full_lifecycle(client):
     """
     Полный жизненный цикл CRUD-операций для сущности group_model.

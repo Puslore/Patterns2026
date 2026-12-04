@@ -3,199 +3,199 @@
         {
             "name": "Ингредиенты",
             "type": "Src.Dtos.group_dto.group_dto",
-            "unique_code": "a5022257b8e34873b74b63d9ead44daf"
+            "unique_code": "45ec1abb2d0f44f0a56908ee814c8a63"
         },
         {
             "name": "Овощи",
             "type": "Src.Dtos.group_dto.group_dto",
-            "unique_code": "63401bd9ae214b9e92bdb90055f66c79"
+            "unique_code": "e50caeb055d84887bfe8589499e276d7"
         },
         {
             "name": "Мясные продукты",
             "type": "Src.Dtos.group_dto.group_dto",
-            "unique_code": "fcc4ed8621c84d4487e9dd44e4a72f10"
+            "unique_code": "442a43838245491b895074bd9e1839ad"
         },
         {
             "name": "Бакалея",
             "type": "Src.Dtos.group_dto.group_dto",
-            "unique_code": "922dc61a837a4088890f25cb7c25ccc7"
+            "unique_code": "79759aecf760416cbddb31e8f65a50c7"
         },
         {
             "name": "Молочные продукты",
             "type": "Src.Dtos.group_dto.group_dto",
-            "unique_code": "e5762d20eb794a839d3f4eb1645615b0"
+            "unique_code": "518908a105054931bb8aa51d1e3df352"
         }
     ],
     "ingredient_model": [
         {
             "base_code": "",
             "brutto": 800,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Свёкла (для пассеровки)",
             "netto": 720,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "d684f07b0e9343e99983ca7f5416784c"
+            "unique_code": "c29b83d82cc342c280a4569283f8cca0"
         },
         {
-            "base_code": "d684f07b0e9343e99983ca7f5416784c",
+            "base_code": "c29b83d82cc342c280a4569283f8cca0",
             "brutto": 1092,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Пассеровка свекольная",
             "netto": 1012,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "8dd069e90afa449ab6cd7c1df25dc1d8"
+            "unique_code": "7d7259067b8d4452a6920e83ab8b6afb"
         },
         {
             "base_code": "",
             "brutto": 600,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Картофель",
             "netto": 510,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "59c7504500c04eed9cd4d5dc015c77e0"
+            "unique_code": "6d58685516ba472ca5fae24ca907bd01"
         },
         {
             "base_code": "",
             "brutto": 500,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Капуста белокочанная",
             "netto": 450,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "6e49dc0fa945472fb79867a15801b6fd"
+            "unique_code": "9f7637ecdc2f439ea63591f95c731edf"
         },
         {
             "base_code": "",
             "brutto": 400,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Морковь",
             "netto": 360,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "e9efcfe783054882be744808d9bf541e"
+            "unique_code": "8d546d6da0da401692b992a508ef0ae3"
         },
         {
             "base_code": "",
             "brutto": 200,
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Лук репчатый",
             "netto": 180,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "3701183f7b4e49369f81975c4144cb5f"
+            "unique_code": "e4dff042b5a74dc68dbabc47738fdd7d"
         },
         {
             "base_code": "",
             "brutto": 700,
-            "group_code": "fcc4ed8621c84d4487e9dd44e4a72f10",
+            "group_code": "442a43838245491b895074bd9e1839ad",
             "name": "Говядина (на кости)",
             "netto": 500,
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.ingredient_dto.ingredient_dto",
-            "unique_code": "208238d0df664725bc7559ab278895de"
+            "unique_code": "f3a6aa1816be4d7da52c6ca78f063c65"
         }
     ],
     "nomenclature_model": [
         {
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Свёкла",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "0a179300a35c4871bb60d49b9f74b7ff"
+            "unique_code": "f159268a6d2440928ccb5dfc4fa8abb0"
         },
         {
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Картофель",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "24af59abfb134c52a98f1152fc9bca9d"
+            "unique_code": "958039e8af9c4bdc94d0600ab797406a"
         },
         {
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Капуста белокочанная",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "2633d12ded4f4e4aab6085cd44d1218c"
+            "unique_code": "ae0acf30cf89495681204f13a345e40e"
         },
         {
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Морковь",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "b3a999a713b84c37bba0c9d577f1a39b"
+            "unique_code": "6cc4ccc3018b44778c7c0ba2567d6219"
         },
         {
-            "group_code": "63401bd9ae214b9e92bdb90055f66c79",
+            "group_code": "e50caeb055d84887bfe8589499e276d7",
             "name": "Лук репчатый",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "7d8330a3461945248421b66e3986deee"
+            "unique_code": "7b5c330690c64433b2fc0cca2e4bea80"
         },
         {
-            "group_code": "fcc4ed8621c84d4487e9dd44e4a72f10",
+            "group_code": "442a43838245491b895074bd9e1839ad",
             "name": "Говядина",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "8a90e530e1654cd48c39452d046b13f2"
+            "unique_code": "4ce7a6c28b6b4ad480156d9fb39d4cce"
         },
         {
-            "group_code": "922dc61a837a4088890f25cb7c25ccc7",
+            "group_code": "79759aecf760416cbddb31e8f65a50c7",
             "name": "Масло подсолнечное",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "3f6877522f8a43a5a4987e5768f8d200"
+            "unique_code": "7f8069453957448e8bd0a81f312a8702"
         },
         {
-            "group_code": "922dc61a837a4088890f25cb7c25ccc7",
+            "group_code": "79759aecf760416cbddb31e8f65a50c7",
             "name": "Томатная паста",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "3d54caf5f2074cc29c6794c54a537523"
+            "unique_code": "e964c6c6b587404d94195c2e72bf3f69"
         },
         {
-            "group_code": "922dc61a837a4088890f25cb7c25ccc7",
+            "group_code": "79759aecf760416cbddb31e8f65a50c7",
             "name": "Сахар",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "d477fa2859bb4859b031132f1cf0237c"
+            "unique_code": "23691f35cf2049f2bca0a757b93cb9ef"
         },
         {
-            "group_code": "922dc61a837a4088890f25cb7c25ccc7",
+            "group_code": "79759aecf760416cbddb31e8f65a50c7",
             "name": "Соль",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "a1f5c55edd614349be6ffd84b869b632"
+            "unique_code": "30335f38195b40c2b5e51890b3fe3546"
         },
         {
-            "group_code": "a5022257b8e34873b74b63d9ead44daf",
+            "group_code": "45ec1abb2d0f44f0a56908ee814c8a63",
             "name": "Пшеничная мука",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "a0d51e726fe64458a28c8b86fa42dafd"
+            "unique_code": "ed7784f93b2f49e19f4cb24d5b57a1b6"
         },
         {
-            "group_code": "e5762d20eb794a839d3f4eb1645615b0",
+            "group_code": "518908a105054931bb8aa51d1e3df352",
             "name": "Сливочное масло",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "670c5fcff1c048e495f4fe66aabd8578"
+            "unique_code": "6043157ec0e745088c974b6d879ae9db"
         },
         {
-            "group_code": "a5022257b8e34873b74b63d9ead44daf",
+            "group_code": "45ec1abb2d0f44f0a56908ee814c8a63",
             "name": "Яйцо (шт)",
-            "range_code": "b1d308c3c25340fdbd62dd364d6867c5",
+            "range_code": "771ef2f6ee07498b83ca8a47867cdb47",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "e31fb0129d4c4f8683b806055f6932cd"
+            "unique_code": "074bb36fd351498dbf2ee94775d0e8dc"
         },
         {
-            "group_code": "a5022257b8e34873b74b63d9ead44daf",
+            "group_code": "45ec1abb2d0f44f0a56908ee814c8a63",
             "name": "Ванилин",
-            "range_code": "471033f02ec243e6867cf50520751a8a",
+            "range_code": "c4ed301580da49788e7570d513ec4bdf",
             "type": "Src.Dtos.nomenclature_dto.nomenclature_dto",
-            "unique_code": "4359da8eea754ed383bf86a0786694ee"
+            "unique_code": "b69576f17f0b4fca9e59a46e0379215a"
         }
     ],
     "range_model": [
@@ -203,21 +203,21 @@
             "base_code": "",
             "name": "Грамм",
             "type": "Src.Dtos.range_dto.range_dto",
-            "unique_code": "471033f02ec243e6867cf50520751a8a",
+            "unique_code": "c4ed301580da49788e7570d513ec4bdf",
             "value": 1
         },
         {
-            "base_code": "471033f02ec243e6867cf50520751a8a",
+            "base_code": "c4ed301580da49788e7570d513ec4bdf",
             "name": "Киллограм",
             "type": "Src.Dtos.range_dto.range_dto",
-            "unique_code": "29808acb8eb247e4836b54d7cc13fb27",
+            "unique_code": "348a899700ac4fb2b2cd93a48b600283",
             "value": 1000
         },
         {
             "base_code": "",
             "name": "Штуки",
             "type": "Src.Dtos.range_dto.range_dto",
-            "unique_code": "b1d308c3c25340fdbd62dd364d6867c5",
+            "unique_code": "771ef2f6ee07498b83ca8a47867cdb47",
             "value": 1
         }
     ],
@@ -226,17 +226,17 @@
             "brutto": 3492,
             "comments": "Технологическая карта приготовления блюда Борщ столичный (сеть ресторанов Ромашка)",
             "items": [
-                "8dd069e90afa449ab6cd7c1df25dc1d8",
-                "59c7504500c04eed9cd4d5dc015c77e0",
-                "6e49dc0fa945472fb79867a15801b6fd",
-                "e9efcfe783054882be744808d9bf541e",
-                "3701183f7b4e49369f81975c4144cb5f",
-                "208238d0df664725bc7559ab278895de"
+                "7d7259067b8d4452a6920e83ab8b6afb",
+                "6d58685516ba472ca5fae24ca907bd01",
+                "9f7637ecdc2f439ea63591f95c731edf",
+                "8d546d6da0da401692b992a508ef0ae3",
+                "e4dff042b5a74dc68dbabc47738fdd7d",
+                "f3a6aa1816be4d7da52c6ca78f063c65"
             ],
             "name": "Борщ столичный",
             "netto": 3012,
             "type": "Src.Dtos.receipt_dto.receipt_dto",
-            "unique_code": "07ced0515b5f42c78976c3cd5edce6b9"
+            "unique_code": "29fcd53510304c788118dee064c64e4f"
         }
     ],
     "storage_model": [
@@ -244,81 +244,81 @@
             "address": "Иркутск, ул. Высокого Полета, д.100",
             "name": "Основной склад",
             "type": "Src.Dtos.storage_dto.storage_dto",
-            "unique_code": "59511b9b86544510a0179987d00cf627"
+            "unique_code": "d8f03d76f6e34e89866bcc40b7ff3645"
         }
     ],
     "transaction_model": [
         {
-            "nomenclature_code": "0a179300a35c4871bb60d49b9f74b7ff",
+            "nomenclature_code": "f159268a6d2440928ccb5dfc4fa8abb0",
             "period": "2026-11-01T10:00:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": 50.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "01fcb2eb702a4684bffbba6f16bc966b",
-            "value": 50.0
+            "unique_code": "4bd38da092b14cab89dcad9fb052cea5"
         },
         {
-            "nomenclature_code": "24af59abfb134c52a98f1152fc9bca9d",
+            "nomenclature_code": "958039e8af9c4bdc94d0600ab797406a",
             "period": "2026-11-01T10:30:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": 100.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "40c95287373e4c8294c58c536f78633d",
-            "value": 100.0
+            "unique_code": "f1d73278f53f4ec89d4aa233ff8f2144"
         },
         {
-            "nomenclature_code": "8a90e530e1654cd48c39452d046b13f2",
+            "nomenclature_code": "4ce7a6c28b6b4ad480156d9fb39d4cce",
             "period": "2026-11-01T11:00:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": 40.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "60848112e41e4bfb86bc39deff0cf8ad",
-            "value": 40.0
+            "unique_code": "f2cb84ed76dc411ebcfee01e37515061"
         },
         {
-            "nomenclature_code": "e31fb0129d4c4f8683b806055f6932cd",
+            "nomenclature_code": "074bb36fd351498dbf2ee94775d0e8dc",
             "period": "2026-11-02T09:00:00",
-            "range_code": "b1d308c3c25340fdbd62dd364d6867c5",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "771ef2f6ee07498b83ca8a47867cdb47",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": 100.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "4300c254928b453c8d439edb33f41580",
-            "value": 100.0
+            "unique_code": "ca1c093be7994780a59260edd653c77f"
         },
         {
-            "nomenclature_code": "a0d51e726fe64458a28c8b86fa42dafd",
+            "nomenclature_code": "ed7784f93b2f49e19f4cb24d5b57a1b6",
             "period": "2026-11-02T09:30:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": 60.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "9558176527984f328341877ebebbf7d4",
-            "value": 60.0
+            "unique_code": "220c028173fb4e0bab891fd2ff512620"
         },
         {
-            "nomenclature_code": "0a179300a35c4871bb60d49b9f74b7ff",
+            "nomenclature_code": "f159268a6d2440928ccb5dfc4fa8abb0",
             "period": "2026-11-10T14:00:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": -8.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "921ea7304f75403f873dbe970d367ecf",
-            "value": -8.0
+            "unique_code": "6983dce1d68f40f6b8213a51f88a54a9"
         },
         {
-            "nomenclature_code": "24af59abfb134c52a98f1152fc9bca9d",
+            "nomenclature_code": "958039e8af9c4bdc94d0600ab797406a",
             "period": "2026-11-10T14:15:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": -6.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "3932d04b177e40f5a51ea352d50a682c",
-            "value": -6.0
+            "unique_code": "487c9ea13e14464b8a0dabbfaa571eb5"
         },
         {
-            "nomenclature_code": "8a90e530e1654cd48c39452d046b13f2",
+            "nomenclature_code": "4ce7a6c28b6b4ad480156d9fb39d4cce",
             "period": "2026-11-10T14:30:00",
-            "range_code": "29808acb8eb247e4836b54d7cc13fb27",
-            "storage_code": "59511b9b86544510a0179987d00cf627",
+            "range_code": "348a899700ac4fb2b2cd93a48b600283",
+            "storage_code": "d8f03d76f6e34e89866bcc40b7ff3645",
+            "turn": -7.0,
             "type": "Src.Dtos.transaction_dto.transaction_dto",
-            "unique_code": "ab5f1584b6f04ab695168d9d0845a1c9",
-            "value": -7.0
+            "unique_code": "4f1bccee68ed4988b0a63f3016559671"
         }
     ]
 }

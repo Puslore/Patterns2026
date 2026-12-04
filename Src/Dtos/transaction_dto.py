@@ -1,4 +1,5 @@
 from datetime import datetime
+
 from Src.Core.abstract_dto import abstract_dto
 from Src.Core.validator import validator, operation_exception
 from Src.Models.transaction_model import transaction_model
@@ -9,11 +10,17 @@ class transaction_dto(abstract_dto):
     DTO модель для передачи данных складской транзакции
     """
 
+    # Уникальный код транзакции
     __unique_code: str = ""
+    # Код склада
     __storage_code: str = ""
+    # Код номенклатуры
     __nomenclature_code: str = ""
+    # Код единицы измерения
     __range_code: str = ""
-    __value: float = 0.0
+    # Оборот
+    __turn: float = 0.0
+    # Период в строковом формате
     __period: str = ""
 
     @property
@@ -61,15 +68,15 @@ class transaction_dto(abstract_dto):
         self.__range_code = str(value).strip() if value is not None else ""
 
     @property
-    def value(self) -> float:
+    def turn(self) -> float:
         """
-        Количество
+        Оборот транзакции
         """
-        return self.__value
+        return self.__turn
 
-    @value.setter
-    def value(self, val: float) -> None:
-        self.__value = float(val) if val is not None else 0.0
+    @turn.setter
+    def turn(self, value: float) -> None:
+        self.__turn = float(value) if value is not None else 0.0
 
     @property
     def period(self) -> str:
@@ -79,8 +86,8 @@ class transaction_dto(abstract_dto):
         return self.__period
 
     @period.setter
-    def period(self, val: str) -> None:
-        self.__period = str(val).strip() if val is not None else ""
+    def period(self, value: str) -> None:
+        self.__period = str(value).strip() if value is not None else ""
 
     def from_domain_model(self, source: transaction_model) -> "transaction_dto":
         """
@@ -90,7 +97,7 @@ class transaction_dto(abstract_dto):
 
         dto = transaction_dto()
         dto.unique_code = source.unique_code
-        dto.value = source.value
+        dto.turn = source.turn
         if source.period:
             dto.period = source.period.isoformat() if isinstance(source.period, datetime) else str(source.period)
         if source.storage:
@@ -110,7 +117,7 @@ class transaction_dto(abstract_dto):
         domain = transaction_model()
         if self.unique_code:
             domain.unique_code = self.unique_code
-        domain.value = self.value
+        domain.turn = self.turn
 
         if self.period:
             try:
@@ -147,7 +154,12 @@ class transaction_dto(abstract_dto):
         dto.storage_code = str(self.try_get_value("storage_code", source) or "")
         dto.nomenclature_code = str(self.try_get_value("nomenclature_code", source) or "")
         dto.range_code = str(self.try_get_value("range_code", source) or "")
-        val = self.try_get_value("value", source)
-        dto.value = float(val) if val is not None else 0.0
+
+        # Поддерживаем как актуальное имя turn, так и совместимое value
+        turn = self.try_get_value("turn", source)
+        if turn is None:
+            turn = self.try_get_value("value", source)
+        dto.turn = float(turn) if turn is not None else 0.0
+
         dto.period = str(self.try_get_value("period", source) or "")
         return dto

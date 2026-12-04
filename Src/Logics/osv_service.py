@@ -232,13 +232,13 @@ class osv_service:
             row.range_code = first.range.unique_code
 
         row.initial_balance = sum(
-            item.value for item in initial_transactions
+            item.turn for item in initial_transactions
         )
         row.turnover_in = sum(
-            item.value for item in turnover_transactions if item.value > 0
+            item.turn for item in turnover_transactions if item.turn > 0
         )
         row.turnover_out = sum(
-            abs(item.value) for item in turnover_transactions if item.value < 0
+            abs(item.turn) for item in turnover_transactions if item.turn < 0
         )
         row.final_balance = (
             row.initial_balance + row.turnover_in - row.turnover_out
